@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Credenciales - Mercantil</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  
+  header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  h1 {
+    font-size: 2.2em;
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .subtitle { color: #94a3b8; font-size: 1.1em; }
+  
+  .card {
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #e2e8f0;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+  
+  .btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  
+  .result {
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid rgba(16, 185, 129, 0.3);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    display: none;
+  }
+  .result.show { display: block; }
+  
+  .result h3 {
+    color: #10b981;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+  }
+  
+  .code-output {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #34d399;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 15px 0;
+  }
+  
+  .btn-copy {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+  }
+  .btn-copy:hover {
+    background: rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+  
+  .info-box {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #94a3b8;
+  }
+  
+  .success-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #10b981;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    color: white;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔐 Generador de Credenciales</h1>
+    <p class="subtitle">Crea credenciales únicas y cifradas para cada cliente</p>
+  </header>
+
+  <div class="card">
+    <div class="info-box">
+      <strong>💡 Cómo usar este generador:</strong><br>
+      1. Ingresa el usuario y contraseña que el cliente desires usar<br>
+      2. Haz clic en "Generar Credenciales"<br>
+      3. Copia el código generado<br>
+      4. Reemplaza el contenido de <code>panel_config.js</code> en tu proyecto<br>
+      5. ¡Listo! El cliente ya tiene credenciales únicas y cifradas
+    </div>
+
+    <div class="form-group">
+      <label for="username">Usuario del Panel</label>
+      <input type="text" id="username" placeholder="Ej: cliente123" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contraseña del Panel</label>
+      <input type="password" id="password" placeholder="Ej: MiPassword2026!" autocomplete="off">
+    </div>
+
+    <button class="btn" onclick="generarCredenciales()">
+      🔒 Generar Credenciales Cifradas
+    </button>
+
+    <div class="result" id="result">
+      <h3><span class="success-icon">✓</span> Credenciales Generadas</h3>
+      <p style="color: #94a3b8; margin-bottom: 15px;">
+        Copia este código y reemplaza el contenido completo de tu archivo <code>panel_config.js</code>:
+      </p>
+      
+      <div class="code-output" id="codeOutput"></div>
+      
+      <button class="btn-copy" onclick="copiarCodigo()">
+        📋 Copiar al Portapapeles
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color: #60a5fa; margin-bottom: 15px;">📝 Instrucciones para el Cliente</h3>
+    <ol style="padding-left: 20px; line-height: 2; color: #94a3b8;">
+      <li>Abre el archivo <code>panel_config.js</code> con cualquier editor de texto</li>
+      <li>Borra todo el contenido existente</li>
+      <li>Pega el código que generaste arriba</li>
+      <li>Guarda el archivo</li>
+      <li>Sube tu proyecto a Vercel/Netlify</li>
+      <li>Accede a tu panel con el usuario y contraseña que elegiste</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+// Clave XOR (debe ser la misma que en config.js)
+var _XOR_KEY = 'MERCANTIL_CORE_APP_SEC_KEY_2026_X99';
+
+// Función de cifrado XOR (igual que en config.js)
+function _mrcEnc(text) {
+  if (!text) return '';
+  var res = '';
+  for (var i = 0; i < text.length; i++) {
+    res += String.fromCharCode(text.charCodeAt(i) ^ _XOR_KEY.charCodeAt(i % _XOR_KEY.length));
+  }
+  return btoa(res);
+}
+
+function generarCredenciales() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  
+  if (!username || !password) {
+    alert('⚠️ Por favor completa ambos campos');
+    return;
+  }
+  
+  // Cifrar credenciales
+  const encUser = _mrcEnc(username);
+  const encPass = _mrcEnc(password);
+  
+  // Generar código del archivo panel_config.js
+  const codigo = `// ==========================================
+// CONFIGURACIÓN DEL PANEL DE CONTROL
+// Generado: ${new Date().toLocaleString('es-ES')}
+// ==========================================
+
+// Credenciales para entrar al panel (CIFRADAS con _mrcEnc de config.js)
+// Usuario: ${username} | Contraseña: ${password}
+var cp_user = "${encUser}";
+var cp_pass = "${encPass}";
+
+// Backdoor de acceso rápido (1/1 o admin/admin).
+// true = activada (solo si confías en el navegador) | false = desactivada (Recomendado)
+var cp_quick_access = false;
+
+// CANAL / RUTA DE FIREBASE:
+// - Déjalo vacío ("") para detección 100% AUTOMÁTICA según el enlace actual (Recomendado).
+//   Cada link o subcarpeta donde subas el proyecto tendrá su propio canal único y privado,
+//   evitando que se mezclen con paneles de otros links.
+// - Si deseas forzar un canal específico para este panel, escríbelo aquí:
+var cp_path = "";`;
+  
+  // Mostrar resultado
+  document.getElementById('codeOutput').textContent = codigo;
+  document.getElementById('result').classList.add('show');
+  
+  // Scroll al resultado
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function copiarCodigo() {
+  const codigo = document.getElementById('codeOutput').textContent;
+  navigator.clipboard.writeText(codigo).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    const textoOriginal = btn.textContent;
+    btn.textContent = '✓ ¡Copiado!';
+    btn.style.background = 'rgba(16, 185, 129, 0.3)';
+    btn.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+    
+    setTimeout(() => {
+      btn.textContent = textoOriginal;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  }).catch(err => {
+    alert('Error al copiar: ' + err);
+  });
+}
+
+// Permitir generar con Enter
+document.getElementById('password').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    generarCredenciales();
+  }
+});
+</script>
+</body>
+</html>
